@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "main.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "site/package.json",
+      "use": "@vercel/static-build",
+      "config": { "distDir": "dist" }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/auth/(.*)",
+      "dest": "main.py"
+    },
+    {
+      "src": "/users/(.*)",
+      "dest": "main.py"
+    },
+    {
+      "src": "/api-keys(.*)",
+      "dest": "main.py"
+    },
+    {
+      "src": "/admin/(.*)",
+      "dest": "main.py"
+    },
+    {
+      "src": "/health",
+      "dest": "main.py"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "site/$1"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .purple-glow-subtle {
+    box-shadow: 0 0 45px -10px rgba(124, 58, 237, 0.25) !important;
+  }
+  .glass-card-dark {
+    background: rgba(13, 5, 29, 0.8) !important;
+    backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(124, 58, 237, 0.2) !important;
+  }
+}
